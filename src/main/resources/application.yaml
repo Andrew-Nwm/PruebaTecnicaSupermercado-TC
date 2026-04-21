@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: PruebaTecnicaSupermercado
+
+  # =======================
+  # DATASOURCE (H2)
+  # =======================
+  datasource:
+    url: jdbc:h2:mem:superdb;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+
+  # =======================
+  # JPA / HIBERNATE
+  # =======================
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+    # Para que H2 se porte como MySQL (importante para tests)
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  # =======================
+  # H2 CONSOLE
+  # =======================
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
